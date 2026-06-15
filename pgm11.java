@@ -2,20 +2,30 @@ import java.util.*;
 
 public class SubsetSum {
 
-    // Function to check subset sum
-    static boolean subsetSum(int[] set, int n, int sum) {
+    static int[] set;
+    static ArrayList<Integer> subset = new ArrayList<>();
 
-        if (sum == 0)
+    static boolean subsetSum(int n, int sum) {
+
+        if (sum == 0) {
+            System.out.println("Subset: " + subset);
             return true;
+        }
 
         if (n == 0)
             return false;
 
         if (set[n - 1] > sum)
-            return subsetSum(set, n - 1, sum);
+            return subsetSum(n - 1, sum);
 
-        return subsetSum(set, n - 1, sum) ||
-               subsetSum(set, n - 1, sum - set[n - 1]);
+        subset.add(set[n - 1]);
+
+        if (subsetSum(n - 1, sum - set[n - 1]))
+            return true;
+
+        subset.remove(subset.size() - 1);
+
+        return subsetSum(n - 1, sum);
     }
 
     public static void main(String[] args) {
@@ -25,10 +35,9 @@ public class SubsetSum {
         System.out.print("Enter number of elements: ");
         int n = sc.nextInt();
 
-        int[] set = new int[n];
+        set = new int[n];
 
         System.out.println("Enter elements:");
-
         for (int i = 0; i < n; i++) {
             set[i] = sc.nextInt();
         }
@@ -36,7 +45,7 @@ public class SubsetSum {
         System.out.print("Enter target sum: ");
         int target = sc.nextInt();
 
-        if (subsetSum(set, n, target))
+        if (subsetSum(n, target))
             System.out.println("Subset with given sum exists");
         else
             System.out.println("Subset with given sum does not exist");
